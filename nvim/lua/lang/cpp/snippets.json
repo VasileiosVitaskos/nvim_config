@@ -1,0 +1,222 @@
+{
+  "main()": {
+    "prefix": "main",
+    "body": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "  $0",
+      "  return 0;",
+      "}"
+    ],
+    "description": "main()"
+  },
+  "main with args as vector": {
+    "prefix": "mainargs",
+    "body": [
+      "#include <iostream>",
+      "#include <string>",
+      "#include <vector>",
+      "",
+      "int main(int argc, char **argv) {",
+      "  std::vector<std::string> args(argv + 1, argv + argc);",
+      "  $0",
+      "  return 0;",
+      "}"
+    ],
+    "description": "main with args as vector"
+  },
+  "standard includes": {
+    "prefix": "incs",
+    "body": [
+      "#include <iostream>",
+      "#include <vector>",
+      "#include <string>",
+      "#include <algorithm>",
+      "#include <numeric>",
+      "#include <memory>"
+    ],
+    "description": "standard includes"
+  },
+  "std::cout": {
+    "prefix": "cout",
+    "body": [
+      "std::cout << ${1:x} << '\\n';"
+    ],
+    "description": "std::cout"
+  },
+  "std::cerr": {
+    "prefix": "cerr",
+    "body": [
+      "std::cerr << ${1:msg} << '\\n';"
+    ],
+    "description": "std::cerr"
+  },
+  "std::println (C++23, <print>)": {
+    "prefix": "print",
+    "body": [
+      "std::println(\"${1:{}}\", ${2:x});"
+    ],
+    "description": "std::println (C++23, <print>)"
+  },
+  "std::vector": {
+    "prefix": "vec",
+    "body": [
+      "std::vector<${1:int}> ${2:v};"
+    ],
+    "description": "std::vector"
+  },
+  "range for": {
+    "prefix": "forr",
+    "body": [
+      "for (const auto &${1:x} : ${2:v}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "range for"
+  },
+  "index for": {
+    "prefix": "for",
+    "body": [
+      "for (std::size_t ${1:i} = 0; ${1:i} < ${2:v}.size(); ++${1:i}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "index for"
+  },
+  "if": {
+    "prefix": "if",
+    "body": [
+      "if (${1:cond}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "if"
+  },
+  "class with constructor": {
+    "prefix": "cls",
+    "body": [
+      "class ${1:Name} {",
+      "public:",
+      "  explicit ${1:Name}(${2:int x}) : ${3:x_(x)} {}",
+      "",
+      "private:",
+      "  ${4:int x_;}",
+      "};"
+    ],
+    "description": "class with constructor"
+  },
+  "struct": {
+    "prefix": "st",
+    "body": [
+      "struct ${1:Name} {",
+      "  ${2:int x = 0;}",
+      "};"
+    ],
+    "description": "struct"
+  },
+  "std::make_unique": {
+    "prefix": "uptr",
+    "body": [
+      "auto ${1:p} = std::make_unique<${2:T}>(${3});"
+    ],
+    "description": "std::make_unique"
+  },
+  "std::make_shared": {
+    "prefix": "sptr",
+    "body": [
+      "auto ${1:p} = std::make_shared<${2:T}>(${3});"
+    ],
+    "description": "std::make_shared"
+  },
+  "lambda": {
+    "prefix": "lam",
+    "body": [
+      "auto ${1:f} = [${2:&}](${3:auto x}) {",
+      "  $0",
+      "};"
+    ],
+    "description": "lambda"
+  },
+  "std::sort": {
+    "prefix": "sort",
+    "body": [
+      "std::sort(${1:v}.begin(), ${1:v}.end());"
+    ],
+    "description": "std::sort"
+  },
+  "std::sort with key": {
+    "prefix": "sortby",
+    "body": [
+      "std::sort(${1:v}.begin(), ${1:v}.end(), [](const auto &a, const auto &b) { return a.${2:x} < b.${2:x}; });"
+    ],
+    "description": "std::sort with key"
+  },
+  "std::accumulate": {
+    "prefix": "sum",
+    "body": [
+      "auto ${1:total} = std::accumulate(${2:v}.begin(), ${2:v}.end(), ${3:0.0});"
+    ],
+    "description": "std::accumulate"
+  },
+  "std::unordered_map": {
+    "prefix": "umap",
+    "body": [
+      "std::unordered_map<${1:std::string}, ${2:int}> ${3:m};"
+    ],
+    "description": "std::unordered_map"
+  },
+  "template": {
+    "prefix": "tpl",
+    "body": [
+      "template <typename ${1:T}>"
+    ],
+    "description": "template"
+  },
+  "namespace": {
+    "prefix": "ns",
+    "body": [
+      "namespace ${1:name} {",
+      "",
+      "$0",
+      "",
+      "}"
+    ],
+    "description": "namespace"
+  },
+  "read file line by line (<fstream>)": {
+    "prefix": "readlines",
+    "body": [
+      "std::ifstream ${1:in}(${2:path});",
+      "std::string line;",
+      "while (std::getline(${1:in}, line)) {",
+      "  $0",
+      "}"
+    ],
+    "description": "read file line by line (<fstream>)"
+  },
+  "measure time (<chrono>)": {
+    "prefix": "timer",
+    "body": [
+      "auto t0 = std::chrono::steady_clock::now();",
+      "$0",
+      "auto t1 = std::chrono::steady_clock::now();",
+      "std::cout << std::chrono::duration<double, std::milli>(t1 - t0).count() << \" ms\\n\";"
+    ],
+    "description": "measure time (<chrono>)"
+  },
+  "pybind11 module": {
+    "prefix": "pybind",
+    "body": [
+      "#include <pybind11/pybind11.h>",
+      "#include <pybind11/numpy.h>",
+      "",
+      "namespace py = pybind11;",
+      "",
+      "PYBIND11_MODULE(${1:mymod}, m) {",
+      "  m.def(\"${2:f}\", &${2:f});",
+      "}"
+    ],
+    "description": "pybind11 module"
+  }
+}

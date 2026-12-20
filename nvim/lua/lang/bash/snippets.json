@@ -1,0 +1,122 @@
+{
+  "shebang and strict mode": {
+    "prefix": "sb",
+    "body": [
+      "#!/usr/bin/env bash",
+      "set -euo pipefail",
+      "",
+      "$0"
+    ],
+    "description": "shebang and strict mode"
+  },
+  "usage function": {
+    "prefix": "usage",
+    "body": [
+      "usage() {",
+      "  echo \"usage: \\$(basename \"\\$0\") ${1:<file>}\" >&2",
+      "  exit 1",
+      "}"
+    ],
+    "description": "usage function"
+  },
+  "die function": {
+    "prefix": "die",
+    "body": [
+      "die() {",
+      "  echo \"error: \\$*\" >&2",
+      "  exit 1",
+      "}"
+    ],
+    "description": "die function"
+  },
+  "require a command": {
+    "prefix": "need",
+    "body": [
+      "command -v ${1:curl} >/dev/null || die \"${1:curl} is not installed\""
+    ],
+    "description": "require a command"
+  },
+  "getopts loop": {
+    "prefix": "opts",
+    "body": [
+      "while getopts \"${1:hv}\" opt; do",
+      "  case \"\\$opt\" in",
+      "    h) usage ;;",
+      "    v) verbose=1 ;;",
+      "    *) usage ;;",
+      "  esac",
+      "done",
+      "shift \\$((OPTIND - 1))"
+    ],
+    "description": "getopts loop"
+  },
+  "for loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:f} in ${2:*.txt}; do",
+      "  $0",
+      "done"
+    ],
+    "description": "for loop"
+  },
+  "read file line by line": {
+    "prefix": "read",
+    "body": [
+      "while IFS= read -r ${1:line}; do",
+      "  $0",
+      "done < \"${2:file}\""
+    ],
+    "description": "read file line by line"
+  },
+  "if [[ ]]": {
+    "prefix": "if",
+    "body": [
+      "if [[ ${1:-f \"\\$file\"} ]]; then",
+      "  $0",
+      "fi"
+    ],
+    "description": "if [[ ]]"
+  },
+  "case": {
+    "prefix": "case",
+    "body": [
+      "case \"\\$${1:x}\" in",
+      "  ${2:a}) $3 ;;",
+      "  *) $0 ;;",
+      "esac"
+    ],
+    "description": "case"
+  },
+  "function": {
+    "prefix": "fn",
+    "body": [
+      "${1:name}() {",
+      "  local ${2:x}=\"\\$1\"",
+      "  $0",
+      "}"
+    ],
+    "description": "function"
+  },
+  "temp dir cleaned on exit": {
+    "prefix": "trap",
+    "body": [
+      "tmp=\\$(mktemp -d)",
+      "trap 'rm -rf \"\\$tmp\"' EXIT"
+    ],
+    "description": "temp dir cleaned on exit"
+  },
+  "terminal colors": {
+    "prefix": "color",
+    "body": [
+      "red=\\$'\\\\033[1;31m'; green=\\$'\\\\033[1;32m'; yellow=\\$'\\\\033[1;33m'; reset=\\$'\\\\033[0m'"
+    ],
+    "description": "terminal colors"
+  },
+  "curl a JSON API": {
+    "prefix": "curljson",
+    "body": [
+      "curl -fsSL -H 'Accept: application/json' \"${1:https://api.github.com}\""
+    ],
+    "description": "curl a JSON API"
+  }
+}

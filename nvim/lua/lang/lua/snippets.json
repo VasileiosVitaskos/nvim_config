@@ -1,0 +1,94 @@
+{
+  "local function": {
+    "prefix": "fn",
+    "body": [
+      "local function ${1:name}(${2})",
+      "  $0",
+      "end"
+    ],
+    "description": "local function"
+  },
+  "module": {
+    "prefix": "mod",
+    "body": [
+      "local M = {}",
+      "",
+      "$0",
+      "",
+      "return M"
+    ],
+    "description": "module"
+  },
+  "require": {
+    "prefix": "req",
+    "body": [
+      "local ${1:mod} = require(\"${2:mod}\")"
+    ],
+    "description": "require"
+  },
+  "ipairs loop": {
+    "prefix": "ip",
+    "body": [
+      "for ${1:i}, ${2:v} in ipairs(${3:t}) do",
+      "  $0",
+      "end"
+    ],
+    "description": "ipairs loop"
+  },
+  "pairs loop": {
+    "prefix": "pa",
+    "body": [
+      "for ${1:k}, ${2:v} in pairs(${3:t}) do",
+      "  $0",
+      "end"
+    ],
+    "description": "pairs loop"
+  },
+  "if": {
+    "prefix": "if",
+    "body": [
+      "if ${1:cond} then",
+      "  $0",
+      "end"
+    ],
+    "description": "if"
+  },
+  "keymap": {
+    "prefix": "map",
+    "body": [
+      "vim.keymap.set(\"${1:n}\", \"${2:<leader>}\", ${3:function() end}, { desc = \"${4}\" })"
+    ],
+    "description": "keymap"
+  },
+  "autocmd": {
+    "prefix": "au",
+    "body": [
+      "vim.api.nvim_create_autocmd(\"${1:FileType}\", {",
+      "  pattern = \"${2:*}\",",
+      "  callback = function(ev)",
+      "    $0",
+      "  end,",
+      "})"
+    ],
+    "description": "autocmd"
+  },
+  "print inspect": {
+    "prefix": "pi",
+    "body": [
+      "print(vim.inspect(${1:x}))"
+    ],
+    "description": "print inspect"
+  },
+  "lazy.nvim plugin spec": {
+    "prefix": "plug",
+    "body": [
+      "return {",
+      "  {",
+      "    \"${1:author/plugin}\",",
+      "    opts = {},",
+      "  },",
+      "}"
+    ],
+    "description": "lazy.nvim plugin spec"
+  }
+}

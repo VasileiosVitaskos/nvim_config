@@ -1,0 +1,50 @@
+{
+  "name": "nvim-config-snippets",
+  "contributes": {
+    "snippets": [
+      {
+        "language": [
+          "c"
+        ],
+        "path": "./lua/lang/c/snippets.json"
+      },
+      {
+        "language": [
+          "cpp"
+        ],
+        "path": "./lua/lang/cpp/snippets.json"
+      },
+      {
+        "language": [
+          "python"
+        ],
+        "path": "./lua/lang/python/snippets.json"
+      },
+      {
+        "language": [
+          "lua"
+        ],
+        "path": "./lua/lang/lua/snippets.json"
+      },
+      {
+        "language": [
+          "ocaml"
+        ],
+        "path": "./lua/lang/ocaml/snippets.json"
+      },
+      {
+        "language": [
+          "haskell"
+        ],
+        "path": "./lua/lang/haskell/snippets.json"
+      },
+      {
+        "language": [
+          "sh",
+          "bash"
+        ],
+        "path": "./lua/lang/bash/snippets.json"
+      }
+    ]
+  }
+}

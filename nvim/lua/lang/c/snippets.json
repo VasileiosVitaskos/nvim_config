@@ -1,0 +1,316 @@
+{
+  "main()": {
+    "prefix": "main",
+    "body": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "",
+      "int main(void) {",
+      "  $0",
+      "  return 0;",
+      "}"
+    ],
+    "description": "main()"
+  },
+  "main(argc, argv) with usage check": {
+    "prefix": "mainargs",
+    "body": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "",
+      "int main(int argc, char **argv) {",
+      "  if (argc < ${1:2}) {",
+      "    fprintf(stderr, \"usage: %s ${2:file}\\n\", argv[0]);",
+      "    return 1;",
+      "  }",
+      "  $0",
+      "  return 0;",
+      "}"
+    ],
+    "description": "main(argc, argv) with usage check"
+  },
+  "#include <...>": {
+    "prefix": "inc",
+    "body": [
+      "#include <${1:stdio}.h>"
+    ],
+    "description": "#include <...>"
+  },
+  "#include \"...\"": {
+    "prefix": "incl",
+    "body": [
+      "#include \"${1:header}.h\""
+    ],
+    "description": "#include \"...\""
+  },
+  "standard includes": {
+    "prefix": "incs",
+    "body": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "#include <string.h>",
+      "#include <stdint.h>",
+      "#include <stddef.h>",
+      "#include <stdbool.h>"
+    ],
+    "description": "standard includes"
+  },
+  "header guard": {
+    "prefix": "guard",
+    "body": [
+      "#ifndef ${1:NAME}_H",
+      "#define ${1:NAME}_H",
+      "",
+      "$0",
+      "",
+      "#endif"
+    ],
+    "description": "header guard"
+  },
+  "for size_t loop": {
+    "prefix": "for",
+    "body": [
+      "for (size_t ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {",
+      "  $0",
+      "}"
+    ],
+    "description": "for size_t loop"
+  },
+  "reverse loop, safe for size_t": {
+    "prefix": "forr",
+    "body": [
+      "for (size_t ${1:i} = ${2:n}; ${1:i}-- > 0;) {",
+      "  $0",
+      "}"
+    ],
+    "description": "reverse loop, safe for size_t"
+  },
+  "while": {
+    "prefix": "while",
+    "body": [
+      "while (${1:cond}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "while"
+  },
+  "do while": {
+    "prefix": "do",
+    "body": [
+      "do {",
+      "  $0",
+      "} while (${1:cond});"
+    ],
+    "description": "do while"
+  },
+  "if": {
+    "prefix": "if",
+    "body": [
+      "if (${1:cond}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "if"
+  },
+  "if else": {
+    "prefix": "ife",
+    "body": [
+      "if (${1:cond}) {",
+      "  $2",
+      "} else {",
+      "  $0",
+      "}"
+    ],
+    "description": "if else"
+  },
+  "switch": {
+    "prefix": "sw",
+    "body": [
+      "switch (${1:x}) {",
+      "case ${2:0}:",
+      "  $0",
+      "  break;",
+      "default:",
+      "  break;",
+      "}"
+    ],
+    "description": "switch"
+  },
+  "typedef struct": {
+    "prefix": "st",
+    "body": [
+      "typedef struct {",
+      "  ${2:int x;}",
+      "} ${1:Name};"
+    ],
+    "description": "typedef struct"
+  },
+  "typedef enum": {
+    "prefix": "en",
+    "body": [
+      "typedef enum {",
+      "  ${2:A},",
+      "  ${3:B},",
+      "} ${1:Kind};"
+    ],
+    "description": "typedef enum"
+  },
+  "static function": {
+    "prefix": "fn",
+    "body": [
+      "static ${1:int} ${2:name}(${3:void}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "static function"
+  },
+  "malloc with check": {
+    "prefix": "mal",
+    "body": [
+      "${1:int} *${2:p} = malloc(${3:n} * sizeof *${2:p});",
+      "if (!${2:p}) {",
+      "  perror(\"malloc\");",
+      "  exit(EXIT_FAILURE);",
+      "}"
+    ],
+    "description": "malloc with check"
+  },
+  "calloc with check": {
+    "prefix": "cal",
+    "body": [
+      "${1:int} *${2:p} = calloc(${3:n}, sizeof *${2:p});",
+      "if (!${2:p}) {",
+      "  perror(\"calloc\");",
+      "  exit(EXIT_FAILURE);",
+      "}"
+    ],
+    "description": "calloc with check"
+  },
+  "realloc without leaking on failure": {
+    "prefix": "real",
+    "body": [
+      "${1:int} *${2:tmp} = realloc(${3:p}, ${4:n} * sizeof *${3:p});",
+      "if (!${2:tmp}) {",
+      "  free(${3:p});",
+      "  perror(\"realloc\");",
+      "  exit(EXIT_FAILURE);",
+      "}",
+      "${3:p} = ${2:tmp};"
+    ],
+    "description": "realloc without leaking on failure"
+  },
+  "fopen with check": {
+    "prefix": "fopen",
+    "body": [
+      "FILE *${1:f} = fopen(${2:path}, \"${3:r}\");",
+      "if (!${1:f}) {",
+      "  perror(${2:path});",
+      "  return 1;",
+      "}",
+      "$0",
+      "fclose(${1:f});"
+    ],
+    "description": "fopen with check"
+  },
+  "read a file line by line": {
+    "prefix": "readlines",
+    "body": [
+      "char line[${1:4096}];",
+      "while (fgets(line, sizeof line, ${2:f})) {",
+      "  line[strcspn(line, \"\\n\")] = '\\0';",
+      "  $0",
+      "}"
+    ],
+    "description": "read a file line by line"
+  },
+  "printf": {
+    "prefix": "pf",
+    "body": [
+      "printf(\"${1:%d}\\n\", ${2:x});"
+    ],
+    "description": "printf"
+  },
+  "print to stderr": {
+    "prefix": "pe",
+    "body": [
+      "fprintf(stderr, \"${1:error}: %s\\n\", ${2:msg});"
+    ],
+    "description": "print to stderr"
+  },
+  "array length macro": {
+    "prefix": "len",
+    "body": [
+      "#define LEN(a) (sizeof(a) / sizeof((a)[0]))"
+    ],
+    "description": "array length macro"
+  },
+  "MIN / MAX macros": {
+    "prefix": "minmax",
+    "body": [
+      "#define MIN(a, b) ((a) < (b) ? (a) : (b))",
+      "#define MAX(a, b) ((a) > (b) ? (a) : (b))"
+    ],
+    "description": "MIN / MAX macros"
+  },
+  "qsort comparator without overflow": {
+    "prefix": "cmp",
+    "body": [
+      "static int ${1:cmp}(const void *a, const void *b) {",
+      "  ${2:int} x = *(const ${2:int} *)a;",
+      "  ${2:int} y = *(const ${2:int} *)b;",
+      "  return (x > y) - (x < y);",
+      "}"
+    ],
+    "description": "qsort comparator without overflow"
+  },
+  "qsort call": {
+    "prefix": "qsort",
+    "body": [
+      "qsort(${1:arr}, ${2:n}, sizeof *${1:arr}, ${3:cmp});"
+    ],
+    "description": "qsort call"
+  },
+  "debug print macro": {
+    "prefix": "dbg",
+    "body": [
+      "#ifdef DEBUG",
+      "#define DBG(...) fprintf(stderr, __VA_ARGS__)",
+      "#else",
+      "#define DBG(...) ((void)0)",
+      "#endif"
+    ],
+    "description": "debug print macro"
+  },
+  "measure time": {
+    "prefix": "timer",
+    "body": [
+      "#include <time.h>",
+      "struct timespec t0, t1;",
+      "clock_gettime(CLOCK_MONOTONIC, &t0);",
+      "$0",
+      "clock_gettime(CLOCK_MONOTONIC, &t1);",
+      "printf(\"%.3f ms\\n\", (t1.tv_sec - t0.tv_sec) * 1e3 + (t1.tv_nsec - t0.tv_nsec) / 1e6);"
+    ],
+    "description": "measure time"
+  },
+  "bump arena allocator": {
+    "prefix": "arena",
+    "body": [
+      "typedef struct {",
+      "  unsigned char *base;",
+      "  size_t used;",
+      "  size_t cap;",
+      "} Arena;",
+      "",
+      "static void *arena_alloc(Arena *a, size_t size) {",
+      "  size_t aligned = (a->used + 15) & ~(size_t)15;",
+      "  if (aligned + size > a->cap) {",
+      "    return NULL;",
+      "  }",
+      "  a->used = aligned + size;",
+      "  return a->base + aligned;",
+      "}"
+    ],
+    "description": "bump arena allocator"
+  }
+}

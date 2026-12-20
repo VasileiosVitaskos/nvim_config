@@ -1,0 +1,88 @@
+{
+  "main": {
+    "prefix": "main",
+    "body": [
+      "main :: IO ()",
+      "main = do",
+      "  $0"
+    ],
+    "description": "main"
+  },
+  "function with signature": {
+    "prefix": "fn",
+    "body": [
+      "${1:name} :: ${2:Int -> Int}",
+      "${1:name} ${3:x} = $0"
+    ],
+    "description": "function with signature"
+  },
+  "data type": {
+    "prefix": "data",
+    "body": [
+      "data ${1:T}",
+      "  = ${2:A}",
+      "  | ${3:B} ${4:Int}",
+      "  deriving (Show, Eq)"
+    ],
+    "description": "data type"
+  },
+  "record": {
+    "prefix": "rec",
+    "body": [
+      "data ${1:T} = ${1:T}",
+      "  { ${2:field} :: ${3:Int}",
+      "  }",
+      "  deriving (Show)"
+    ],
+    "description": "record"
+  },
+  "case": {
+    "prefix": "case",
+    "body": [
+      "case ${1:x} of",
+      "  ${2:pattern} -> $3",
+      "  _ -> $0"
+    ],
+    "description": "case"
+  },
+  "where": {
+    "prefix": "where",
+    "body": [
+      "where",
+      "  ${1:helper} = $0"
+    ],
+    "description": "where"
+  },
+  "guards": {
+    "prefix": "guard",
+    "body": [
+      "${1:f} ${2:x}",
+      "  | ${3:cond} = $4",
+      "  | otherwise = $0"
+    ],
+    "description": "guards"
+  },
+  "import qualified": {
+    "prefix": "iq",
+    "body": [
+      "import qualified ${1:Data.Map.Strict} as ${2:M}"
+    ],
+    "description": "import qualified"
+  },
+  "instance": {
+    "prefix": "inst",
+    "body": [
+      "instance ${1:Show} ${2:T} where",
+      "  ${3:show} ${4:x} = $0"
+    ],
+    "description": "instance"
+  },
+  "read file lines": {
+    "prefix": "lines",
+    "body": [
+      "contents <- readFile ${1:path}",
+      "mapM_ ${2:putStrLn} (lines contents)"
+    ],
+    "description": "read file lines"
+  }
+}

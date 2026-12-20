@@ -1,0 +1,88 @@
+{
+  "entry point": {
+    "prefix": "main",
+    "body": [
+      "let () =",
+      "  $0"
+    ],
+    "description": "entry point"
+  },
+  "let": {
+    "prefix": "let",
+    "body": [
+      "let ${1:name} ${2:x} =",
+      "  $0"
+    ],
+    "description": "let"
+  },
+  "let rec": {
+    "prefix": "rec",
+    "body": [
+      "let rec ${1:name} ${2:x} =",
+      "  $0"
+    ],
+    "description": "let rec"
+  },
+  "match": {
+    "prefix": "match",
+    "body": [
+      "match ${1:x} with",
+      "| ${2:pattern} -> $3",
+      "| _ -> $0"
+    ],
+    "description": "match"
+  },
+  "variant type": {
+    "prefix": "type",
+    "body": [
+      "type ${1:t} =",
+      "  | ${2:A}",
+      "  | ${3:B} of ${4:int}"
+    ],
+    "description": "variant type"
+  },
+  "record type": {
+    "prefix": "rec_t",
+    "body": [
+      "type ${1:t} = { ${2:x} : ${3:int} }"
+    ],
+    "description": "record type"
+  },
+  "module": {
+    "prefix": "mod",
+    "body": [
+      "module ${1:M} = struct",
+      "  $0",
+      "end"
+    ],
+    "description": "module"
+  },
+  "printf": {
+    "prefix": "pf",
+    "body": [
+      "Printf.printf \"${1:%d}\\n\" ${2:x}"
+    ],
+    "description": "printf"
+  },
+  "fold_left": {
+    "prefix": "fold",
+    "body": [
+      "List.fold_left (fun acc x -> ${1:acc + x}) ${2:0} ${3:xs}"
+    ],
+    "description": "fold_left"
+  },
+  "read file lines": {
+    "prefix": "lines",
+    "body": [
+      "let read_lines path =",
+      "  let ic = open_in path in",
+      "  let rec go acc =",
+      "    match input_line ic with",
+      "    | line -> go (line :: acc)",
+      "    | exception End_of_file -> close_in ic; List.rev acc",
+      "  in",
+      "  go []"
+    ],
+    "description": "read file lines"
+  }
+}
