@@ -141,13 +141,3 @@ cheatsheet (`<Space>h`) lists its prefixes.
 | `<Space>uw` | wrap on / off |
 | `<Space>un` | relative numbers on / off |
 | `<Space>us` | spell check on / off |
-
-## AI mentor (only when `nvim/.env` has `DEEPSEEK_API_KEY=...`)
-
-| Key | What |
-| :- | :- |
-| `<Space>ai` | new chat |
-| `<Space>af` | send the whole file |
-| `<Space>as` (visual) | send the selection |
-| `<Space>at` | show / hide chat |
-| `<Space>ax` | delete chat |

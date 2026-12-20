@@ -157,11 +157,6 @@ To update plugins: `:Lazy update` on one machine, test, commit `lazy-lock.json`,
 | `phosphor` | an old green monochrome monitor |
 | `gruvbox` | the previous setup, hard contrast, black background |
 
-## AI mentor (optional)
-
-Create `nvim/.env` with one line, `DEEPSEEK_API_KEY=...`. The file is in `.gitignore`. Without
-it the AI plugin does not load at all.
-
 ## When something is off
 
 | Problem | Fix |

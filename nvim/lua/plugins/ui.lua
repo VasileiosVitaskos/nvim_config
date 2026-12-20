@@ -182,7 +182,6 @@ return {
         { "<leader>l", group = "lsp" },
         { "<leader>s", group = "splits" },
         { "<leader>u", group = "toggles" },
-        { "<leader>a", group = "ai mentor" },
       },
     },
   },
