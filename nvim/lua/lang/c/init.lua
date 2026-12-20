@@ -16,7 +16,6 @@ return {
     },
   },
   formatters = { c = { "clang_format" } },
-  linters = { c = { "cppcheck" } },
   run = function(file, exe)
     return {
       build = "gcc -std=c17 -Wall -Wextra -Wpedantic -g -O0 -fsanitize=address,undefined "

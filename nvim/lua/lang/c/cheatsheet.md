@@ -7,7 +7,6 @@
 | :- | :- |
 | LSP: autocomplete, go to definition, errors | clangd, with clang-tidy checks |
 | Format on save | clang-format (a `.clang-format` file in the project sets the style) |
-| Extra linter | cppcheck, when it is installed |
 | Build `<Space>b` | `gcc -std=c17 -Wall -Wextra -Wpedantic -g -O0 -fsanitize=address,undefined` |
 | Run `<Space>r` | build, then run in the terminal on the right |
 | Project flags | `compile_commands.json` (`bear -- make`, or CMake with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`) or `compile_flags.txt`, one flag per line |

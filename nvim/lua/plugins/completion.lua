@@ -37,7 +37,7 @@ return {
         },
       },
       cmdline = { enabled = true, completion = { menu = { auto_show = false } } },
-      fuzzy = { implementation = "prefer_rust_with_warning" },
+      fuzzy = { implementation = "prefer_rust_with_warning", max_typos = function() return 0 end },
     },
   },
 }

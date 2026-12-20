@@ -135,9 +135,9 @@ cheatsheet (`<Space>h`) lists its prefixes.
 
 | Key | What |
 | :- | :- |
-| `<Space>ut` | next theme: turbo (blue, Borland), phosphor (green CRT), gruvbox |
+| `<Space>ut` | next theme: gruber (dark, plain), paper (white), phosphor (green CRT), gruvbox |
 | `<Space>uf` | format on save on / off |
-| `<Space>ud` | inline diagnostics on / off |
+| `<Space>ud` | diagnostic messages on the cursor line only (default) / on every line |
 | `<Space>uw` | wrap on / off |
 | `<Space>un` | relative numbers on / off |
 | `<Space>us` | spell check on / off |

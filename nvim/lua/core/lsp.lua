@@ -68,9 +68,9 @@ function M.setup()
   vim.api.nvim_create_autocmd("LspAttach", { callback = on_attach })
 
   vim.diagnostic.config({
-    virtual_text = { prefix = "■", spacing = 2 },
+    virtual_text = { current_line = true, prefix = "■", spacing = 2 },
     severity_sort = true,
-    underline = true,
+    underline = { severity = { min = vim.diagnostic.severity.WARN } },
     update_in_insert = false,
     float = { border = "single", source = true },
     signs = {

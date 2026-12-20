@@ -22,7 +22,7 @@ C:\> DIR
  nvim\                 the config (linked to ~/.config/nvim)
    init.lua
    lazy-lock.json      exact plugin versions, shared by all machines
-   colors\             turbo (Borland blue) and phosphor (green CRT)
+   colors\             gruber (dark, Tsoding style), paper (white), phosphor (green CRT)
    lua\core\           options, keys, runner, LSP, themes
    lua\plugins\        one file per group of plugins
    lua\lang\           ONE FOLDER PER LANGUAGE
@@ -116,13 +116,17 @@ Press `<Space>` and wait: a menu shows every key that follows.
 
 | Language | Server | Format on save | Lint | Run |
 | :- | :- | :- | :- | :- |
-| C | clangd | clang-format | clang-tidy (in clangd), cppcheck | gcc with ASan and UBSan |
-| C++ | clangd | clang-format | clang-tidy (in clangd), cppcheck | g++ C++23 with ASan and UBSan |
+| C | clangd | clang-format | clang-tidy (in clangd) | gcc with ASan and UBSan |
+| C++ | clangd | clang-format | clang-tidy (in clangd) | g++ C++23 with ASan and UBSan |
 | Python | basedpyright | ruff | ruff | nearest `.venv`, else python3 |
 | Lua | lua-language-server | stylua | lua-language-server | `nvim -l` |
 | Bash | bash-language-server | shfmt | shellcheck | bash |
 | OCaml | ocamllsp | ocamlformat | ocamllsp | ocaml |
 | Haskell | haskell-language-server | ormolu | hlint (in HLS) | runghc |
+
+Error messages show only on the line of the cursor; the rest of the file shows a letter in the
+left column (`E`, `W`). `<Space>ud` switches to messages on every line. cppcheck is installed but
+off; to turn it on, add `linters = { c = { "cppcheck" } }` in `nvim/lua/lang/c/init.lua`.
 
 For C and C++ projects with more than one file, give clangd the flags: CMake with
 `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, or `bear -- make`, or a `compile_flags.txt` with one flag
@@ -148,7 +152,8 @@ To update plugins: `:Lazy update` on one machine, test, commit `lazy-lock.json`,
 
 | Theme | Looks like |
 | :- | :- |
-| `turbo` | Borland Turbo C++ 3.0: yellow text on blue, white keywords, cyan menus |
+| `gruber` | dark and plain, the gruber-darker colours Tsoding uses in Emacs (default) |
+| `paper` | white, with the colours of classic Vim on a light background |
 | `phosphor` | an old green monochrome monitor |
 | `gruvbox` | the previous setup, hard contrast, black background |
 

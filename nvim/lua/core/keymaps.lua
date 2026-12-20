@@ -45,9 +45,11 @@ map("n", "<leader>ut", function()
   require("core.theme").cycle()
 end, { desc = "Cycle theme" })
 map("n", "<leader>ud", function()
-  local on = not vim.diagnostic.config().virtual_text
-  vim.diagnostic.config({ virtual_text = on and { prefix = "■", spacing = 2 } or false })
-end, { desc = "Toggle inline diagnostics" })
+  local vt = vim.diagnostic.config().virtual_text
+  local all = type(vt) == "table" and vt.current_line
+  vim.diagnostic.config({ virtual_text = { current_line = not all, prefix = "■", spacing = 2 } })
+  vim.notify("inline diagnostics: " .. (all and "every line" or "cursor line only"))
+end, { desc = "Diagnostics: cursor line / every line" })
 map("n", "<leader>uf", function()
   vim.g.no_format_on_save = not vim.g.no_format_on_save
   vim.notify("format on save: " .. (vim.g.no_format_on_save and "OFF" or "ON"))

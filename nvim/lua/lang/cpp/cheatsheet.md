@@ -7,7 +7,6 @@
 | :- | :- |
 | LSP | clangd, with clang-tidy checks |
 | Format on save | clang-format |
-| Extra linter | cppcheck, when it is installed |
 | Build `<Space>b` | `g++ -std=c++23 -Wall -Wextra -Wpedantic -g -O0 -fsanitize=address,undefined` |
 | Run `<Space>r` | build, then run in the terminal on the right |
 | Project flags | `compile_commands.json` or `compile_flags.txt` (for example `-std=c++23`) |
